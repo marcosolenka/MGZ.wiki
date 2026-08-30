@@ -141,7 +141,7 @@ A escolha do MySQL se justifica por:
 
 ## 6. Contribuidores
 
-O desenvolvimento do projeto será realizado pelos seguintes contribuidores:
+O desenvolvimento do projeto será realizado pelos seguintes Mantenedores:
 
 * **Emilly Zatti**
 * **Gabriel Campos Manzole**
