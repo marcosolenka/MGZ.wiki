@@ -96,9 +96,8 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | --------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **RNF01** | **Impressão (Cliente)**            | Impressão automática de cupom térmico contendo: Número da Senha, Itens do Pedido, Data/Hora e Instruções de Retirada/Pagamento no balcão.                    |
 | **RNF02** | **Impressão (Cozinha/Produção)**   | Impressão automática da comanda de produção na área de montagem contendo a descrição minuciosa dos sabores e complementos para preparo imediato.             |
-| **RNF03** | **Usabilidade (Touchscreen)**      | Interface projetada para toque com áreas de clique (*touch targets*) mínimas de 48x48px, tipografia legível a 1 metro de distância e alto contraste.         |
-| **RNF04** | **Tempo de Resposta**              | Transições de tela e respostas ao toque inferiores a 100ms para evitar toques duplicados acidentais.                                                         |
-| **RNF05** | **Timeout de Inatividade**         | Se o totem ficar inativo por 60 segundos com o carrinho aberto, deve exibir um aviso de 15 segundos e reiniciar para a tela inicial caso não haja interação. |
+| **RNF03** | **Usabilidade (Touchscreen)**      | Interface projetada para toque com áreas de clique (*touch targets*), tipografia legível a 1 metro de distância e alto contraste.         |
+| **RNF04** | **Timeout de Inatividade**         | Se o totem ficar inativo por 60 segundos com o carrinho aberto, deve exibir um aviso de 15 segundos e reiniciar para a tela inicial caso não haja interação. |
 
 ## 5. Tecnologias
 
