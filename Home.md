@@ -1,7 +1,7 @@
 # Documentação do Projeto: MGZ
 
 ---
-
+## Video de Apresentação: https://www.youtube.com/watch?v=MqLZBtq6AFY
 ## 1. Visão Geral do Projeto
 
 O **MGZ** é uma solução interativa voltada para a digitalização e agilidade no processo de atendimento e pedidos. Inspirado na experiência fluida e intuitiva dos totens de *fast-food*, o sistema permite que o próprio cliente visualize o catálogo completo de produtos, personalize opções de sabores e complementos, gerencie seu carrinho e finalize o pedido de forma autônoma.
