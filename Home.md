@@ -1,5 +1,5 @@
 #  # Bem-vindo!
-O ArrobaCerto é um sistema de gestão pecuária focado no controle de custos e monitoramento de desempenho de lotes de gado.
+O **MGZ** é uma solução interativa voltada para a digitalização e agilidade no processo de atendimento e pedidos. Inspirado na experiência fluida e intuitiva dos totens de *fast-food*, o sistema permite que o próprio cliente visualize o catálogo completo de produtos, personalize opções de sabores e complementos, gerencie seu carrinho e finalize o pedido de forma autônoma.
 
 ## Saiba mais:
 1. [Descrição](https://github.com/marcosolenka/MGZ/wiki/1-%E2%80%90-Descri%C3%A7%C3%A3o)
