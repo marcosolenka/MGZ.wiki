@@ -1,4 +1,4 @@
-<h1 align="center">Mantenedores e criadores do projeto ArrobaCerta.</h1>
+<h1 align="center">Mantenedores e criadores do projeto MGZ.</h1>
 <h2 align="center">Aluno de Sistemas para Internet na UTFPR Guarapuava.</h2>
 
 <table align="center">
