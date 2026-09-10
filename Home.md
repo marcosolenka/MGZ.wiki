@@ -2,7 +2,7 @@
 O ArrobaCerto é um sistema de gestão pecuária focado no controle de custos e monitoramento de desempenho de lotes de gado.
 
 ## Saiba mais:
-1. [Descrição](https://github.com/LuizGustavoSantiagoo/ArrobaCerta/wiki/1-‐-Descrição)
+1. [Descrição](https://github.com/marcosolenka/MGZ/wiki/1-%E2%80%90-Descri%C3%A7%C3%A3o)
 
 2. [Diagramas de Atividades](https://github.com/LuizGustavoSantiagoo/ArrobaCerta/wiki/2-‐-Diagramas-de-atividade)
 
