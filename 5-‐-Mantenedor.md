@@ -9,16 +9,6 @@
       <a href="https://www.linkedin.com/in/gabriel-manzoli-599858256/">LinkedIn</a>
     </td>
 
-    <td align="center" valign="top">
-      <img src="https://github.com/marcosolenka.png" width="200" height="200" alt="Marcos"><br>
-      <b>Marcos</b><br>
-      <a href="https://github.com/marcosolenka">GitHub</a>
-    </td>
-
-    <td align="center" valign="top">
-      <img src="https://github.com/EmillyZatti.png" width="200" height="200" alt="Emilly"><br>
-      <b>Emilly</b><br>
-      <a href="https://github.com/EmillyZatti">GitHub</a>
-    </td>
+    
   </tr>
 </table>
