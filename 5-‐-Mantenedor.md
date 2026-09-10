@@ -8,6 +8,17 @@
       <b>Gabriel Campos Manzole</b><br>
       <a href="https://www.linkedin.com/in/gabriel-manzoli-599858256/">LinkedIn</a>
     </td>
+<td align="center" valign="top">
+      <img src="https://github.com/GabrielCamposManzole.png" width="200" height="200" alt="Gabriel Campos Manzole"><br>
+      <b>Gabriel Campos Manzole</b><br>
+      <a href="https://www.linkedin.com/in/gabriel-manzoli-599858256/">LinkedIn</a>
+    </td>
+<td align="center" valign="top">
+      <img src="https://github.com/GabrielCamposManzole.png" width="200" height="200" alt="Gabriel Campos Manzole"><br>
+      <b>Gabriel Campos Manzole</b><br>
+      <a href="https://www.linkedin.com/in/gabriel-manzoli-599858256/">LinkedIn</a>
+    </td>
+
 
     
   </tr>
