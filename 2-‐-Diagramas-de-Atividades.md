@@ -21,7 +21,7 @@ Gerencia a lógica de negócio, busca catálogo e preços, processa regras de cu
 ## 2. Cadastro de produto
 Este diagrama detalha o processo de cadastro de produto no sistema.
 
-<img width="4046" height="1384" alt="cadastro-produto" src="https://github.com/user-attachments/assets/6c4d0a82-e570-4017-8630-691f8dccfdda" />
+<img width="4046" height="400" alt="cadastro-produto" src="https://github.com/user-attachments/assets/6c4d0a82-e570-4017-8630-691f8dccfdda" />
 <a target="_blank" href="https://github.com/user-attachments/assets/6c4d0a82-e570-4017-8630-691f8dccfdda">Fluxo Cadastro de Produto</a>
 
 ### Atores e Responsabilidades
