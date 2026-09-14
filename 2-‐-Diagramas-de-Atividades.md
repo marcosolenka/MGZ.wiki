@@ -35,8 +35,8 @@ Faz o processamento e tratamento dos dados. Após finalização do cadastro/edi�
 
 Este diagrama detalha o processo de visualização de indicadores no sistema.
 
-<img width="4824" height="400" alt="indicadores" src="https://github.com/user-attachments/assets/826c48f5-5d1c-4674-960c-15c0787716ff" />
-<a target="_blank" href="https://github.com/user-attachments/assets/826c48f5-5d1c-4674-960c-15c0787716ff">Fluxo de Indicadores</a>
+<img width="4824" height="400" alt="indicadores" src="https://github.com/user-attachments/assets/cd0203c3-c3e4-4668-9be7-8fdcedaed1b3" />
+<a target="_blank" href="https://github.com/user-attachments/assets/cd0203c3-c3e4-4668-9be7-8fdcedaed1b3">Fluxo Cadastro de Produto</a>
 
 ### Atores e Responsabilidades
 ## Adimistrador:
