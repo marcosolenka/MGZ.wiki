@@ -3,7 +3,7 @@
 Este fluxo descreve o ciclo de autoatendimento no totem, desde a escolha inicial dos itens até o processamento do pagamento e a emissão dos comprovantes.
 
 <img width="6590" height="400" alt="pedido" src="https://github.com/user-attachments/assets/152184d4-1cf3-43fe-a45d-0d24535fec87" />
-<a href="https://github.com/user-attachments/assets/152184d4-1cf3-43fe-a45d-0d24535fec87">Fluxo Pedido</a>
+<a target="_blank" href="https://github.com/user-attachments/assets/152184d4-1cf3-43fe-a45d-0d24535fec87">Fluxo Pedido</a>
 
 ### Detalhamento do Processo
 Este diagrama representa o fluxo do processo de pedido, considerando as interações entre o cliente, o totem e o sistema.
@@ -21,8 +21,8 @@ Gerencia a lógica de negócio, busca catálogo e preços, processa regras de cu
 ## 2. Cadastro de produto
 Este diagrama detalha o processo de cadastro de produto no sistema.
 
-<img width="4824" height="400" alt="cadastro-produto" src="https://github.com/user-attachments/assets/bf000f72-464b-40a3-b4cc-9cc4c338f760" />
-<a href="https://github.com/user-attachments/assets/bf000f72-464b-40a3-b4cc-9cc4c338f760">Fluxo Cadastro de Produto</a>
+<img width="4046" height="1384" alt="cadastro-produto" src="https://github.com/user-attachments/assets/6c4d0a82-e570-4017-8630-691f8dccfdda" />
+<a target="_blank" href="https://github.com/user-attachments/assets/6c4d0a82-e570-4017-8630-691f8dccfdda">Fluxo Cadastro de Produto</a>
 
 ### Atores e Responsabilidades
 ## Adiministrador:
@@ -36,7 +36,7 @@ Faz o processamento e tratamento dos dados. Após finalização do cadastro/edi�
 Este diagrama detalha o processo de visualização de indicadores no sistema.
 
 <img width="4824" height="400" alt="indicadores" src="https://github.com/user-attachments/assets/826c48f5-5d1c-4674-960c-15c0787716ff" />
-<a href="https://github.com/user-attachments/assets/826c48f5-5d1c-4674-960c-15c0787716ff">Fluxo de Indicadores</a>
+<a target="_blank" href="https://github.com/user-attachments/assets/826c48f5-5d1c-4674-960c-15c0787716ff">Fluxo de Indicadores</a>
 
 ### Atores e Responsabilidades
 ## Adimistrador:
