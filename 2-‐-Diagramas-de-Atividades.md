@@ -1,3 +1,4 @@
+Video de Apresentação: https://www.youtube.com/watch?v=RDJWe8i22O0
 ## 1. Pedido
 
 Este fluxo descreve o ciclo de autoatendimento no totem, desde a escolha inicial dos itens até o processamento do pagamento e a emissão dos comprovantes.
