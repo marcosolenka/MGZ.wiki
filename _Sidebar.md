@@ -1,5 +1,3 @@
-0. [teste]
-
 1. [Descrição](https://github.com/marcosolenka/MGZ/wiki/1-%E2%80%90-Descri%C3%A7%C3%A3o)
 
 2. [Diagramas de Atividades](https://github.com/marcosolenka/MGZ/wiki/2-%E2%80%90-Diagramas-de-Atividades)
