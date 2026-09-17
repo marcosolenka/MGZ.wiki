@@ -1,28 +1,25 @@
-<h1 align="center">Mantenedores e criadores do projeto MGZ.</h1>
-<h2 align="center">Aluno de Sistemas para Internet na UTFPR Guarapuava.</h2>
+# Mantenedores e criadores do projeto MGZ
 
-<table align="center">
-  <tr>
-    <td align="center" valign="top">
-      <img src="https://github.com/GabrielCamposManzole.png" width="200" height="200" alt="Gabriel Campos Manzole"><br>
-      <b>Gabriel Campos Manzole</b><br>
-      <a href="https://www.linkedin.com/in/gabriel-manzoli-599858256/">LinkedIn</a>
-      <a href="https://github.com/GabrielCamposManzole/">GitHub</a>
-    </td>
-<td align="center" valign="top">
-      <img src="https://github.com/EmillyZatti.png" width="200" height="200" alt="Emilly Zatti"><br>
-      <b>Emilly Zatty</b><br>
-      <a href="https://www.linkedin.com/in/emilly-zatti-b1b741322/">LinkedIn</a>
-      <a href="https://github.com/EmillyZatti/">GitHub</a>
-    </td>
-<td align="center" valign="top">
-      <img src="https://github.com/marcosolenka.png" width="200" height="200" alt="Marcos Vinicius Olenka"><br>
-      <b>Marcos Vinicius Olenka</b><br>
-      <a href="https://www.linkedin.com/in/marcos-vinicius-olenka-de-macedo-9826911b5/">LinkedIn</a>
-      <a href="https://github.com/marcosolenka/">GitHub</a>
-    </td>
+## Aluno de Sistemas para Internet na UTFPR Guarapuava
 
+### Gabriel Campos Manzole
 
-    
-  </tr>
-</table>
+![Gabriel Campos Manzole](https://github.com/GabrielCamposManzole.png)
+
+[LinkedIn](https://www.linkedin.com/in/gabriel-manzoli-599858256/) | [GitHub](https://github.com/GabrielCamposManzole/)
+
+---
+
+### Emilly Zatty
+
+![Emilly Zatty](https://github.com/EmillyZatti.png)
+
+[LinkedIn](https://www.linkedin.com/in/emilly-zatti-b1b741322/) | [GitHub](https://github.com/EmillyZatti/)
+
+---
+
+### Marcos Vinicius Olenka
+
+![Marcos Vinicius Olenka](https://github.com/marcosolenka.png)
+
+[LinkedIn](https://www.linkedin.com/in/marcos-vinicius-olenka-de-macedo-9826911b5/) | [GitHub](https://github.com/marcosolenka/)
