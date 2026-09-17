@@ -67,3 +67,7 @@ Faz a autenticação no sistema e visualiza os indicadores cadastrados no sistem
 **Sistema:**
 
 Realiza o tratamento dos filtros aplicados e exibe o indicador em forma de relatório ou dashboard.
+
+## Uso de Inteligência Artificial (Entrega 2)
+
+Não foi utilizado inteligência artificial nessa etapa.
