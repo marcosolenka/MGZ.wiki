@@ -116,3 +116,7 @@ Orders → Payment	Referencing (orderId)	O pagamento possui ciclo de vida e info
 
 # 4- Relacionamentos e Cardinalidade
 erDiagram Categories ||--o{ Products : "1:N (Referencing via categoryId)" Flavors }o--o{ Products : "N:N (Referencing via flavorId)" Extras }o--o{ Products : "N:N (Referencing via extraId)" Products ||--o{ Order : "1:N (Referencing via productId)" Order ||--o| Payment : "1:1 (Referencing via orderId)" Users { ObjectId _id PK string name string user UK string hashPassword boolean active date createdAt date updatedAt } Categories { ObjectId _id PK string name boolean active date createdAt date updatedAt } Products { ObjectId _id PK ObjectId categoryId FK string name string description number price array images boolean active boolean available date createdAt date updatedAt array flavors "EMBUTIDO (Referências + dados)" array extras "EMBUTIDO (Referências + dados)" } Flavors { ObjectId _id PK string name } Extras { ObjectId _id PK string name number additionalPrice } Order { ObjectId _id PK string requestNumber array items "EMBUTIDO (Snapshot Histórico)" number total date createdAt date doneAt } Payment { ObjectId _id PK ObjectId orderId FK string method string status number amount string transactionId date paidAt }
+
+## Uso de Inteligência Artificial (Entrega 3)
+
+Não foi utilizado inteligência artificial n
