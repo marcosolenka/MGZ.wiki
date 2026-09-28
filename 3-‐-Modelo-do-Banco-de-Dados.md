@@ -49,7 +49,7 @@ Representa os produtos cadastrados no sistema.
     - "extraId": ObjectId -- Referência ao adicional
     - "name": String -- Nome do adicional
     - "additionalPrice": Number -- Preço Adicional
-    - "size": Array de String -- Tamanhos de produto(Ex. ["500ml", "250ml", "100ml"]
+  - "sizes": Array de String -- Tamanhos de produto(Ex. ["500ml", "250ml", "100ml"]
 
 ## 2.4 Coleção Order
 
