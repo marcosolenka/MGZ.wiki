@@ -58,8 +58,6 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Reimpressão de cupom do cliente ou comanda da cozinha
   * Controle de status de preparo, chamada e baixa (entrega) de senhas (via leitor de código de barras ou acionamento manual) 
 
-   
-
 * Painel/Módulo do Administrador para cadastro e gerenciamento de:
   * Produtos
   * Categorias
@@ -72,6 +70,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Cadastro de agentes locais de impressão (CUPS), roteamento dinâmico de destinos (cliente, cozinha e caixa), monitoramento de status e teste de impressão.
   * Parâmetros operacionais (tempos de timeout, CPF na nota e chaves API Key dos terminais)
   * Visualização de logs técnicos de integração e gestão de administradores
+  * Geração e download manual de backup do banco de dados 
 
 * Processamento de pagamento eletrônico (TEF, cartão de crédito/débito, PIX integrado no totem).
 
@@ -149,6 +148,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF33** | **Parâmetros Operacionais e Chaves de Terminais** | O usuário `root` deve poder ajustar parâmetros globais do sistema (tempo de timeout da RN01, tempo de exibição no painel da RN08, habilitação do CPF na nota) e gerar/rotacionar as chaves de acesso (`API Key`) do totem e do painel de senhas. |                                                                                                                                           
 | **RF34** | **Logs de Integração e Diagnóstico** | O usuário `root` deve poder consultar logs técnicos de falhas de comunicação com o TEF/PIX e com as impressoras térmicas para suporte e manutenção. |
 | **RF35** | **Roteamento de Destinos de Impressão** | O usuário `root` deve poder mapear cada finalidade de impressão do sistema (**Cupom do Cliente**, **Comanda de Preparo/Cozinha** e **Reimpressão do Caixa**) para qualquer agente local e fila de impressão local (CUPS no Linux / Print Spooler no Windows) ativa, permitindo direcionar múltiplas finalidades para o mesmo computador e a mesma impressora física. |
+| **RF36** | **Backup Manual do Banco de Dados** | O usuário `root` deve poder gerar sob demanda e realizar o download de um arquivo compactado de backup completo do banco de dados MongoDB diretamente pelo painel, com registro da operação no log de auditoria. |
 
 
 ### 4.2. Requisitos Não Funcionais (RNF)
@@ -161,6 +161,9 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RNF04** | **Segurança e Controle de Acesso na API** | O backend PHP deve validar o perfil (`root`, `admin` ou `caixa`) nas rotas autenticadas, impedindo que `caixa` acesse endpoints administrativos e que `admin` e `caixa` acessem endpoints do módulo `root`. As rotas de operação do totem, do painel de senhas e dos agentes locais de impressão devem ser restritas à rede local (LAN) mediante chave (`API Key`) e/ou controle por IP fixo,  garantindo que cada agente só consuma e confirme trabalhos endereçados ao seu próprio `agentId`. Chaves/tokens da API de pagamento devem ser armazenados criptografados no banco.  |
 | **RNF05** | **Comunicação Segura (HTTPS/TLS)** | Toda a comunicação entre o frontend (totem, caixa e painel administrativo) e a API PHP na rede local (LAN) deve ocorrer sobre HTTPS com certificado TLS válido (emitido via Let's Encrypt com desafio DNS-01 em domínio próprio ou via Autoridade Certificadora local confiável instalada nos terminais). |
 | **RNF06** | **Legibilidade e Áudio (Painel de Senhas)** | A interface do painel de chamada deve possuir alto contraste, tipografia ampliada legível a longa distância no salão e emissão de sinal sonoro distinto ao chamar uma nova senha. | 
+| **RNF07** | **Backup e Recuperação (Banco de Dados)** | O servidor deve executar rotina automática de backup diário do banco de dados MongoDB (ex.: `mongodump` agendado), mantendo histórico de retenção (mínimo de 7 dias) com cópia armazenada fora do disco local do servidor (ex.: armazenamento em nuvem ou unidade externa) para recuperação em caso de falha de hardware. |
+**RNF08** | **Logs do Sistema e Auditoria** | O backend deve registrar logs estruturados de erros da aplicação e uma trilha de auditoria para operações críticas (confirmação/cancelamento de pagamentos em dinheiro, alterações de preços/produtos, login e alterações no módulo `root`), registrando usuário, data/hora e ação — nunca armazenando senhas, tokens ou CPF em texto aberto nos arquivos de log. |
+
 
 
 ### 4.3. Regras de Negócio
@@ -236,3 +239,5 @@ O desenvolvimento do projeto será realizado pelos seguintes Mantenedores:
 Foi utilizado Gemini 4 neon para correção e validação final do documento.
 
 ---
+
+
