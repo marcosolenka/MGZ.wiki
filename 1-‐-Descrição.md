@@ -55,7 +55,6 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Consulta de pedidos aguardando pagamento em dinheiro (por senha)
   * Confirmação ou cancelamento de pagamentos em dinheiro
   * Consulta de CPF informado pelo cliente (para emissão de Nota Paraná/NFC-e no caixa)
-  * Controle de status de preparo, chamada e baixa (entrega) de senhas
   * Reimpressão de cupom do cliente ou comanda da cozinha
   * Controle de status de preparo, chamada e baixa (entrega) de senhas (via leitor de código de barras ou acionamento manual) 
 
