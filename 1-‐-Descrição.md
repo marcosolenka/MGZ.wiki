@@ -57,6 +57,8 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Consulta de CPF informado pelo cliente (para emissão de Nota Paraná/NFC-e no caixa)
   * Controle de status de preparo, chamada e baixa (entrega) de senhas
   * Reimpressão de cupom do cliente ou comanda da cozinha
+  * Controle de status de preparo, chamada e baixa (entrega) de senhas (via leitor de código de barras ou acionamento manual) 
+
    
 
 * Painel/Módulo do Administrador para cadastro e gerenciamento de:
@@ -93,7 +95,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF08** | **Seleção e Processamento de Pagamento**  | O sistema deve permitir ao cliente escolher a forma de pagamento (Cartão de Débito, Crédito ou PIX via QR Code dinâmico, dinheiro) e processar a transação financeira integrada antes da emissão da senha. Caso seja pago em dinheiro, o pedido é registrado com pagamento pendente e o sistema informa ao cliente para dirigir-se ao balcão, onde o operador de caixa confirma o pagamento pela senha gerada. |
 | **RF09** | **Geração de Senha de Atendimento**  | Ao confirmar o pedido, o sistema deve gerar um número sequencial e único de senha para acompanhamento, de 1 até 999999, com reinício diário da sequência.   |
 | **RF10** | **Impressão (Cliente)** | Impressão automática de cupom térmico contendo: Número da Senha, CPF mascarado ou informado (quando solicitado), Itens do Pedido, Data/Hora, Comprovante de Pagamento (quando pago via Cartão/PIX) ou Instruções para Pagamento no Caixa (quando em dinheiro) e Orientações de Retirada.      |
-| **RF11** | **Impressão (Cozinha/Produção)**   | Impressão automática da comanda de produção na área de montagem contendo a descrição minuciosa dos sabores e complementos para preparo imediato.  Em pedidos com pagamento em dinheiro, a comanda só será impressa após confirmação do pagamento pelo caixa. |
+| **RF11** | **Impressão (Cozinha/Produção)**   | Impressão automática da comanda de produção na área de montagem contendo a descrição minuciosa dos sabores e complementos para preparo imediato, além de um código de barras identificador do pedido para leitura rápida na conclusão do preparo. Em pedidos com pagamento em dinheiro, a comanda só será impressa após confirmação do pagamento pelo caixa.  |
 
 #### Módulo Administrativo (Gestão de Produtos e Cardápio)
 
@@ -121,7 +123,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF23** | **Consulta de Pedidos Pendentes** | O funcionário do caixa deve poder visualizar a lista de pedidos com pagamento em dinheiro pendente e buscá-los pelo número da senha, exibindo os itens e o valor total a cobrar. |
 | **RF24** | **Confirmação de Pagamento em Dinheiro** | O funcionário do caixa deve poder confirmar o recebimento do pagamento em dinheiro no sistema, alterando o status do pagamento para efetuado (com registro de data e hora) e liberando o pedido para preparo na cozinha. |
 | **RF25** | **Cancelamento de Pedido Pendente** | O funcionário do caixa deve poder cancelar um pedido com pagamento em dinheiro pendente caso o cliente desista da compra ou não compareça ao balcão. | 
-| **RF26** | **Chamada de Senha e Controle de Entrega** | O funcionário do caixa/balcão deve poder atualizar o status de pedidos pagos (`Em Preparo` → `Pronto` → `Entregue`), acionar ou rechamar a senha no painel de retirada e visualizar o CPF informado (quando houver) para emissão da nota fiscal no caixa. |
+| **RF26** | **Chamada de Senha e Controle de Entrega** | O funcionário do caixa/balcão deve poder avançar o status de pedidos pagos (`Em Preparo` → `Pronto` → `Entregue`) e acionar a chamada no painel de retirada por meio da leitura do código de barras da comanda da cozinha, mantendo o acionamento manual (por clique ou digitação da senha) como contingência em caso de falha do leitor, além de rechamar senhas e visualizar o CPF informado (quando houver) para emissão da nota fiscal no caixa. |
 | **RF27** | **Reimpressão de Cupom/Comanda para pedidos pagos** | O funcionário do caixa deve poder efetuar a reimpressão de comandas tanto do cliente quanto da cozinha. | 
 
 #### Módulo Painel de Senhas (Tela de Retirada) 
@@ -155,6 +157,8 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RN05** | **Confirmação Única de Pagamento** | Um pedido com pagamento em dinheiro só pode ser confirmado ou cancelado enquanto estiver com status "Pendente", impedindo confirmações duplicadas ou cancelamento após a efetivação. |
 | **RN06** | **Validação e Privacidade do CPF (LGPD)** | O preenchimento do CPF é sempre opcional e deve passar por validação algorítmica dos dígitos verificadores. O CPF não deve ser impresso na comanda da cozinha e deve ser limpo imediatamente da interface ao finalizar, cancelar ou expirar o pedido por inatividade (RN01). |
 | **RN07** | **Regra de Exibição no Painel de Senhas** | Pedidos com pagamento em dinheiro pendente não devem ser exibidos no painel de senhas até a confirmação do pagamento pelo caixa (RF24). Após marcados como `Entregue`, devem ser removidos automaticamente do painel. |
+| **RN08** | **Transição Automática de Status do Pedido** | Pedidos pagos via Cartão ou PIX devem iniciar automaticamente com status `Em Preparo` após a aprovação do pagamento; pedidos em dinheiro passam automaticamente para `Em Preparo` assim que o caixa confirmar o recebimento (RF24). A leitura do código de barras da comanda de um pedido `Em Preparo` altera automaticamente seu status para `Pronto` e dispara a chamada no painel de senhas (mantendo a alteração manual como contingência). Pedidos com status Pronto podem ser marcados como Entregue em uma segunda leitura do código de barras, manualmente ou automaticamente após 5 minutos de exibição no painel. |
+
 
   
 ## 5. Tecnologias
