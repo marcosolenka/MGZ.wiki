@@ -66,6 +66,13 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Sabores
   * Dashboards e relatórios do sistema
 
+* Painel/Módulo Root (Configuração e Implantação) para:
+  * Personalização da identidade visual do estabelecimento (nome e logotipo)
+  * Configuração das credenciais e parâmetros da API de pagamento (TEF/maquininha e PIX)
+  * Configuração e teste das impressoras térmicas (cliente e cozinha)
+  * Parâmetros operacionais (tempos de timeout, CPF na nota e chaves API Key dos terminais)
+  * Visualização de logs técnicos de integração e gestão de administradores
+
 * Processamento de pagamento eletrônico (TEF, cartão de crédito/débito, PIX integrado no totem).
 
 ### 3.2. O que está fora do escopo neste momento (Out-of-Scope)
@@ -100,7 +107,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 
 | ID       | Nome                                        | Descrição                                                                                                                                    |
 | -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **RF12** | **Autenticação e Controle de Acesso por Perfil**  | O sistema deve autenticar usuários mediante login e senha criptografada, diferenciando as permissões conforme o perfil (`admin` ou `caixa`): contas `admin` acessam o painel administrativo completo, enquanto contas `caixa` acessam apenas o módulo de conferência e confirmação de pagamentos em dinheiro, chamada/entrega de senhas e reimpressões.  |
+| **RF12** | **Autenticação e Controle de Acesso por Perfil**  | O sistema deve autenticar usuários mediante login e senha criptografada, diferenciando as permissões conforme o perfil (`admin`, `root` ou `caixa`): contas `admin` fazem a gestão comercial/operacional (cardápio, usuários admin/caixa, dashboards e relatórios). Contas `caixa` fazem atendimento de balcão (pagamentos em dinheiro, chamada/entrega de senhas e reimpressões). Contas `root` acesso total, incluindo o Módulo Root (configurações técnicas, integrações e identidade visual).  |
 | **RF13** | **Cadastro de Produtos**                    | O administrador deve poder cadastrar novos produtos informando: nome, descrição, tamanho, categoria, preço base e imagem ilustrativa.                 |
 | **RF14** | **Edição e Atualização de Produtos**        | O administrador deve poder alterar informações de produtos existentes (preço, nome, descrição, tamanho, imagem e categoria).                          |
 | **RF15** | **Controle de Disponibilidade / Estoque**   | O administrador deve poder marcar produtos ou sabores específicos como "Disponível" ou "Indisponível", aparecendo como esgotado no totem e bloqueando temporariamente a seleção dele. |
@@ -110,7 +117,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF19** | **Gerenciamento de Categorias**             | O administrador deve poder criar, ordenar, editar e desativar categorias de produtos exibidas no menu principal.                             |
 | **RF20** | **Visualização de dashboards** | O sistema deve exibir ao administrador um painel (dashboard) com indicadores de vendas, faturamento, produtos/sabores mais vendidos e métodos de pagamento, permitindo a filtragem por período. | 
 | **RF21** | **Geração de relatórios**             | O administrador deve poder gerar e exportar relatórios detalhados sobre faturamento, histórico de pedidos e desempenho de produtos nos formatos PDF e CSV, com filtro por data.    |
-| **RF22** | **Gerenciamento de Usuários** | O administrador deve poder cadastrar, editar e inativar usuários do sistema, definindo seu perfil de acesso (`admin` ou `caixa`). |
+| **RF22** | **Gerenciamento de Usuários** | O administrador deve poder cadastrar, editar e inativar usuários do sistema(`admin` e `caixa`), definindo seu perfil de acesso, sem poder visualizar, editar ou excluir contas root. |
 
 
 ---
@@ -132,6 +139,16 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF28** | **Exibição de Senhas em Tempo Real** | O sistema deve disponibilizar uma tela dedicada em modo exibição (TV/monitor) listando as senhas dos pedidos `Em Preparo` e `Prontos para Retirada`, exibindo em destaque a última senha chamada acompanhada de alerta sonoro. |
 | **RF29** | **Atualização Automática do Painel** | O painel de senhas deve atualizar automaticamente o status dos pedidos na rede local (via polling periódico ou comunicação em tempo real), sem necessidade de login humano ou intervenção manual. |
 
+#### Módulo Root (Configuração Técnica e Implantação)
+    
+| ID | Nome | Descrição |
+| --- | --- | --- |      
+| **RF30** | **Personalização de Identidade Visual** | O usuário `root` deve poder configurar o nome do estabelecimento exibido no sistema e fazer upload/alteração do logotipo da tela inicial do totem e do painel de senhas. |
+| **RF31** | **Configuração de API de Pagamentos (TEF/PIX)** | O usuário `root` deve poder cadastrar e atualizar os dados de integração da maquininha de cartão (TEF) e PIX (endpoint da API, chaves/tokens de acesso, ambiente de produção/homologação e meios de pagamento habilitados), com teste de conexão.|
+| **RF32** | **Configuração de Impressoras Térmicas** | O usuário `root` deve poder configurar os endereços/portas e largura de papel das impressoras do cliente e da cozinha, bem como disparar impressões de teste pelo painel . |
+| **RF33** | **Parâmetros Operacionais e Chaves de Terminais** | O usuário `root` deve poder ajustar parâmetros globais do sistema (tempo de timeout da RN01, tempo de exibição no painel da RN08, habilitação do CPF na nota) e gerar/rotacionar as chaves de acesso (`API Key`) do totem e do painel de senhas. |                                                                                                                                           
+| **RF34** | **Logs de Integração e Diagnóstico** | O usuário `root` deve poder consultar logs técnicos de falhas de comunicação com o TEF/PIX e com as impressoras térmicas para suporte e manutenção. |
+
 
 ### 4.2. Requisitos Não Funcionais (RNF)
 
@@ -140,7 +157,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RNF01** | **Usabilidade (Touchscreen)**      | Interface projetada para toque com áreas de clique (*touch targets*), tipografia legível a 1 metro de distância e alto contraste.         |
 | **RNF02** | **Tempo de Resposta**      | As requisições entre o frontend React e a API PHP devem responder em menos de 2 segundos para não dar sensação de travamento no touch.         |
 | **RNF03** | **Segurança**      | Isolamento do frontend (modo Kiosk) para impedir que o cliente acesse atalhos do sistema operacional ou feche o navegador do totem.         |
-| **RNF04** | **Segurança e Controle de Acesso na API** | O backend PHP deve validar o perfil (`admin` ou `caixa`) nas rotas autenticadas, impedindo que o perfil `caixa` acesse endpoints administrativos. As rotas públicas de operação do totem e do painel de senhas devem ser restritas à rede local (LAN) mediante chave de terminal (API Key) e/ou controle por IP fixo. |
+| **RNF04** | **Segurança e Controle de Acesso na API** | O backend PHP deve validar o perfil (`root`, `admin` ou `caixa`) nas rotas autenticadas, impedindo que o perfil `caixa` acesse endpoints administrativos, e que os perfis `admin` e `caixa` sejam bloqueados de acessar endpoints do módulo root. As rotas públicas de operação do totem e do painel de senhas devem ser restritas à rede local (LAN) mediante chave de terminal (API Key) e/ou controle por IP fixo. Chaves/tokens da API de pagamento são armazenados criptografados no banco.  |
 | **RNF05** | **Comunicação Segura (HTTPS/TLS)** | Toda a comunicação entre o frontend (totem, caixa e painel administrativo) e a API PHP na rede local (LAN) deve ocorrer sobre HTTPS com certificado TLS válido (emitido via Let's Encrypt com desafio DNS-01 em domínio próprio ou via Autoridade Certificadora local confiável instalada nos terminais). |
 | **RNF06** | **Legibilidade e Áudio (Painel de Senhas)** | A interface do painel de chamada deve possuir alto contraste, tipografia ampliada legível a longa distância no salão e emissão de sinal sonoro distinto ao chamar uma nova senha. | 
 
@@ -157,6 +174,8 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RN06** | **Validação e Privacidade do CPF (LGPD)** | O preenchimento do CPF é sempre opcional e deve passar por validação algorítmica dos dígitos verificadores. O CPF não deve ser impresso na comanda da cozinha e deve ser limpo imediatamente da interface ao finalizar, cancelar ou expirar o pedido por inatividade (RN01). |
 | **RN07** | **Regra de Exibição no Painel de Senhas** | Pedidos com pagamento em dinheiro pendente não devem ser exibidos no painel de senhas até a confirmação do pagamento pelo caixa (RF24). Após marcados como `Entregue`, devem ser removidos automaticamente do painel. |
 | **RN08** | **Transição Automática de Status do Pedido** | Pedidos pagos via Cartão ou PIX devem iniciar automaticamente com status `Em Preparo` após a aprovação do pagamento; pedidos em dinheiro passam automaticamente para `Em Preparo` assim que o caixa confirmar o recebimento (RF24). A leitura do código de barras da comanda de um pedido `Em Preparo` altera automaticamente seu status para `Pronto` e dispara a chamada no painel de senhas (mantendo a alteração manual como contingência). Pedidos com status Pronto podem ser marcados como Entregue em uma segunda leitura do código de barras, manualmente ou automaticamente após 5 minutos de exibição no painel. |
+| **RN09** | **Proteção da Conta Root e Credenciais** | Deve existir ao menos um usuário com perfil `root` ativo no sistema, não sendo permitida sua exclusão ou alteração por usuários `admin` ou `caixa`. Credenciais sensíveis de API (TEF/PIX e API Keys) devem ser armazenadas criptografadas e nunca retornadas em texto aberto pela API após cadastradas. | 
+
 
 
   
