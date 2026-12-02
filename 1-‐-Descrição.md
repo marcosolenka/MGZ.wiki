@@ -27,31 +27,38 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 ### 3.1. O que está no escopo (In-Scope)
 
 * Interface visual otimizada para telas sensíveis ao toque (*touchscreen* vertical/totem).
-* Navegação por categorias:
 
+* Navegação por categorias:
   * Sorvetes
   * Milkshakes
   * Bebidas
   * Açaí
-* Seleção de sabores, coberturas e adicionais por item.
-* Carrinho de compras interativo:
 
+* Seleção de sabores, coberturas e adicionais por item.
+
+* Carrinho de compras interativo:
   * Adição de produtos
   * Edição de quantidade
   * Exclusão de itens
   * Resumo de valores e itens
 * Tela de confirmação e finalização do pedido.
-* Geração e exibição da senha de retirada.
-* Integração para impressão:
 
+* Geração e exibição da senha de retirada.
+
+* Integração para impressão:
   * Senha do cliente
   * Comanda da cozinha
-* Painel/Módulo do Administrador para cadastro e gerenciamento de:
 
+* Painel/Módulo do Caixa para:
+  * Consulta de pedidos aguardando pagamento em dinheiro (por senha)
+  * Confirmação ou cancelamento de pagamentos em dinheiro    
+
+* Painel/Módulo do Administrador para cadastro e gerenciamento de:
   * Produtos
   * Categorias
   * Sabores
-
+  * Dashboards e relatórios do sistema
+* 
 * Processamento de pagamento eletrônico (TEF, cartão de crédito/débito, PIX integrado no totem).
 
 ### 3.2. O que está fora do escopo neste momento (Out-of-Scope)
@@ -73,18 +80,18 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF02** | **Listagem de Produtos**             | O sistema deve listar os produtos pertencentes a uma categoria selecionada, contendo imagem ilustrativa, título, descrição e preço base.      |
 | **RF03** | **Personalização de Produtos**             | O sistema deve permitir a seleção, caso exista para aquele produto, de tamanhos, extras e sabores personalizados.      |
 | **RF04** | **Gerenciamento do Carrinho**        | O sistema deve permitir adicionar produtos ao carrinho, alterar quantidades, visualizar subtotal e remover itens individuais.                 |
-| **RF05** | **Limpeza / Cancelamento do Pedido** | O cliente deve ter a opção de cancelar o pedido em andamento ou limpar o carrinho a qualquer momento antes da confirmação.                    |
+| **RF05** | **Limpeza / Cancelamento do Pedido** | O cliente deve ter a opção de cancelar o pedido em andamento ou limpar o carrinho a qualquer momento antes da confirmação.  |
 | **RF06** | **Revisão e Confirmação de Pedido**  | O sistema deve apresentar uma tela de resumo do pedido com todos os itens, sabores escolhidos, quantidades e valor total antes do fechamento. |
-| **RF07** | **Seleção e Processamento de Pagamento**  | O sistema deve permitir ao cliente escolher a forma de pagamento (Cartão de Débito, Crédito ou PIX via QR Code dinâmico, dinheiro) e processar a transação financeira integrada antes da emissão da senha. Caso seja pago em dinheiro, informar para dirigir-se ao balcão para efetuar o pagamento, onde o caixa confirma o pagamento no sistema pela senha gerada anteriormente. |
+| **RF07** | **Seleção e Processamento de Pagamento**  | O sistema deve permitir ao cliente escolher a forma de pagamento (Cartão de Débito, Crédito ou PIX via QR Code dinâmico, dinheiro) e processar a transação financeira integrada antes da emissão da senha. Caso seja pago em dinheiro, o pedido é registrado com pagamento pendente e o sistema informa ao cliente para dirigir-se ao balcão, onde o operador de caixa confirma o pagamento pela senha gerada. |
 | **RF08** | **Geração de Senha de Atendimento**  | Ao confirmar o pedido, o sistema deve gerar um número sequencial e único de senha para acompanhamento.    
 | **RF09** | **Impressão (Cliente)**            | Impressão automática de cupom térmico contendo: Número da Senha, Itens do Pedido, Data/Hora, Comprovante de Pagamento (quando pago via Cartão/PIX) ou Instruções para Pagamento no Caixa (quando em dinheiro) e Orientações de Retirada.      |
-| **RF10** | **Impressão (Cozinha/Produção)**   | Impressão automática da comanda de produção na área de montagem contendo a descrição minuciosa dos sabores e complementos para preparo imediato.  Em pedidos com pagamento em dinheiro, a comanda impressa deve conter destaque visual 'AGUARDANDO PAGAMENTO NO CAIXA', até que o caixa confirme o pagamento no sistema.                                   |
+| **RF10** | **Impressão (Cozinha/Produção)**   | Impressão automática da comanda de produção na área de montagem contendo a descrição minuciosa dos sabores e complementos para preparo imediato.  Em pedidos com pagamento em dinheiro, a comanda só será impressa após confirmação do pagamento pelo caixa |
 
 #### Módulo Administrativo (Gestão de Produtos e Cardápio)
 
 | ID       | Nome                                        | Descrição                                                                                                                                    |
 | -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **RF11** | **Autenticação e Controle de Acesso por Perfil**           | O sistema deve autenticar usuários mediante login e senha criptografada, diferenciando as permissões conforme o perfil (admin ou totem): contas admin acessam o painel administrativo completo, enquanto contas totem ficam restritas às funcionalidades e endpoints do terminal de autoatendimento.  |
+| **RF11** | **Autenticação e Controle de Acesso por Perfil**  | O sistema deve autenticar usuários mediante login e senha criptografada, diferenciando as permissões conforme o perfil (`admin`, `totem` ou `caixa`): contas `admin` acessam o painel administrativo completo; contas `totem` ficam restritas às operações do terminal de autoatendimento; e contas `caixa` acessam apenas o módulo de conferência e confirmação de pagamentos em dinheiro.  |
 | **RF12** | **Cadastro de Produtos**                    | O administrador deve poder cadastrar novos produtos informando: nome, descrição, tamanho, categoria, preço base e imagem ilustrativa.                 |
 | **RF13** | **Edição e Atualização de Produtos**        | O administrador deve poder alterar informações de produtos existentes (preço, nome, descrição, tamanho, imagem e categoria).                          |
 | **RF14** | **Controle de Disponibilidade / Estoque**   | O administrador deve poder marcar produtos ou sabores específicos como "Disponível" ou "Indisponível", aparecendo como esgotado no totem e bloqueando temporariamente a seleção dele. |
@@ -92,10 +99,21 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF16** | **Inativação de Produtos**       | Permite ao administrador remover o produto do catálogo do totem preservando seu histórico.                                                        |
 | **RF17** | **Gerenciamento de Sabores e Complementos** | O administrador deve poder cadastrar, editar e remover opções de sabores de massa, tamanhos,  coberturas e adicionais vinculados aos produtos.          |
 | **RF18** | **Gerenciamento de Categorias**             | O administrador deve poder criar, ordenar, editar e desativar categorias de produtos exibidas no menu principal.                             |
-| **RF19** | **Visualização de dashboards**             | O sistema deve exibir ao administrador um painel (dashboard) com indicadores de [ex: vendas, acessos, chamados abertos], permitindo a filtragem por período.    |
-| **RF20** | **Geração de relatórios**             | O administrador deve poder gerar e exportar relatórios detalhados sobre [ex: movimentações financeiras, desempenho] nos formatos PDF e CSV, com filtro por data.    |
+| **RF19** | **Visualização de dashboards**             | O sistema deve exibir ao administrador um painel (dashboard) com indicadores de [ex: indicadores de vendas, faturamento, produtos/sabores mais vendidos e métodos de pagamento, permitindo a filtragem por período.   |
+| **RF20** | **Geração de relatórios**             | O administrador deve poder gerar e exportar relatórios detalhados sobre faturamento, histórico de pedidos e desempenho de produtos nos formatos PDF e CSV, com filtro por data.    |
+| **RF21** | **Gerenciamento de Usuários** | O administrador deve poder cadastrar, editar e inativar usuários do sistema, definindo seu perfil de acesso (`admin` ou `caixa`). O usuário do totem é único. O administrador pode apenas fazer a alteração da senha do mesmo. |
+
 
 ---
+
+#### Módulo Caixa (Atendimento de Balcão)
+  
+| ID | Nome | Descrição |
+| --- | --- | --- |      
+| **RF22** | **Consulta de Pedidos Pendentes** | O funcionário do caixa deve poder visualizar a lista de pedidos com pagamento em dinheiro pendente e buscá-los pelo número da senha, exibindo os itens e o valor total a cobrar. |
+| **RF23** | **Confirmação de Pagamento em Dinheiro** | O funcionário do caixa deve poder confirmar o recebimento do pagamento em dinheiro no sistema, alterando o status do pagamento para efetuado (com registro de data e hora) e liberando o pedido para preparo na cozinha. |
+| **RF24** | **Cancelamento de Pedido Pendente** | O funcionário do caixa deve poder cancelar um pedido com pagamento em dinheiro pendente caso o cliente desista da compra ou não compareça ao balcão. | 
+
 
 ### 4.2. Requisitos Não Funcionais (RNF)
 
@@ -104,17 +122,18 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RNF01** | **Usabilidade (Touchscreen)**      | Interface projetada para toque com áreas de clique (*touch targets*), tipografia legível a 1 metro de distância e alto contraste.         |
 | **RNF02** | **Tempo de Resposta**      | As requisições entre o frontend React e a API PHP devem responder em menos de 2 segundos para não dar sensação de travamento no touch.         |
 | **RNF03** | **Segurança**      | Isolamento do frontend (modo Kiosk) para impedir que o cliente acesse atalhos do sistema operacional ou feche o navegador do totem.         |
+| **RNF04** | **Validação de perfil**      | O backend PHP deve validar o perfil (role) do usuário autenticado em todas as rotas da API, impedindo que sessões totem ou caixa acessem endpoints administrativos e garantindo que a confirmação de pagamento em dinheiro seja restrita ao perfil caixa (ou admin).   |
 
 ### 4.3. Regras de Negócio
 
-| ID        | Categoria                          | Descrição                                                                                                                                                    |
+| ID        | Nome                          | Descrição                                                                                                                                                    |
 | --------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |            
 | **RN01** | **Timeout de Inatividade**      | Caso não ocorra nenhuma interação na tela por 60 segundos durante qualquer etapa da navegação, personalização ou pagamento, o sistema deve exibir uma contagem regressiva de 15 segundos ('Ainda está aí?'). Caso expire, o carrinho deve ser limpo e o sistema deve retornar à tela inicial do totem sem encerrar a sessão autenticada do usuário totem.         |
 | **RN02** | **Esgotamento Concorrente de Estoque**      | Se algum item for inativado durante o pedido em que o cliente já tenha selecionado, ao confirmar os itens no carrinho, deve exibir um alerta destacando o item esgotado, removê-lo (ou zerar sua quantidade) no carrinho e permitir que o cliente escolha um substituto ou prossiga com os itens restantes. |
-| **RNF03** | **Falta de Cupom Cliente**      | Em caso de falta de cupom na impressora do cliente, o sistema deve exibir uma mensagem que está sem bobina e pedir para o cliente dirigir-se ao caixa.        |
-| **RNF04** | **Falta de Cupom Cozinha**      | Se o pedido já tiver sido pago e a impressora da cozinha falhar/ficar sem papel, o cupom impresso do cliente deve conter um alerta explícito solicitando a entrega do cupom diretamente ao atendente para preparo manual.        |
-| **RNF05** | **Validação de perfil**      | Backend PHP deve validar o perfil (role) do usuário autenticado em todas as rotas da API, impedindo que uma sessão totem acesse endpoints administrativos.   |
-
+| **RN03** | **Falta de Cupom Cliente**      | Em caso de falta de cupom na impressora do cliente, o sistema deve exibir uma mensagem que está sem bobina e pedir para o cliente dirigir-se ao caixa.        |
+| **RN04** | **Falta de Cupom Cozinha**      | Se o pedido já tiver sido pago e a impressora da cozinha falhar/ficar sem papel, o cupom impresso do cliente deve conter um alerta explícito solicitando a entrega do cupom diretamente ao atendente para preparo manual.        |
+| **RN05** | **Confirmação Única de Pagamento** | Um pedido com pagamento em dinheiro só pode ser confirmado ou cancelado enquanto estiver com status "Pendente", impedindo confirmações duplicadas ou cancelamento após a efetivação. |
+  
 ## 5. Tecnologias
 
 As tecnologias utilizadas no desenvolvimento do sistema foram escolhidas considerando os requisitos do projeto, a necessidade de uma aplicação leve e responsiva e a facilidade de manutenção.
@@ -151,20 +170,19 @@ A escolha do MongoDB se justifica por:
 * **Agilidade no Desenvolvimento:** dispensa migrações de esquema complexas sempre que novos tipos de adicionais ou variações de produtos precisarem ser incorporados ao cardápio.
 * **Alto Desempenho em Escrita e Leitura:** oferece excelente rendimento na persistência concorrente de pedidos e na recuperação rápida do catálogo de produtos para o totem.
 * **Integração Consolidada com PHP:** dispõe de extensão oficial e bibliotecas modernas para PHP, possibilitando consultas e manipulação direta de documentos de forma nativa.
-* **Histórico Imutável de Pedidos:** permite registar o instantâneo (*snapshot*) completo do pedido realizado (com nomes de sabores, preços vigentes e adicionais aplicados no momento) como um documento independente, evitando que futuras alterações no cardápio quebrem o histórico de vendas.
-* **Baixo Custo Operacional:** possui versão *Community Edition* gratuita e de código aberto, adequada ao escopo academico e comercial do projeto.
+* **Histórico Imutável de Pedidos:** permite registrar o instantâneo (*snapshot*) completo do pedido realizado (com nomes de sabores, preços vigentes e adicionais aplicados no momento) como um documento independente, evitando que futuras alterações no cardápio quebrem o histórico de vendas.
+* **Baixo Custo Operacional:** possui versão *Community Edition* gratuita e de código aberto, adequada ao escopo acadêmico e comercial do projeto.
 
 ## 6. Contribuidores
 
 O desenvolvimento do projeto será realizado pelos seguintes Mantenedores:
 
 * **Emilly Zatti**
-* **Gabriel Campos Manzole**
 * **Marcos Vinicius Olenka de Macedo**
 
 ## 7. Uso de Inteligência Artificial
 
-Foi utilizado gemni 4 neon para correção e validação final do documento.
+Foi utilizado Gemini 4 neon para correção e validação final do documento.
 
 ---
 
