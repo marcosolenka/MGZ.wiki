@@ -69,7 +69,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 * Painel/Módulo Root (Configuração e Implantação) para:
   * Personalização da identidade visual do estabelecimento (nome e logotipo)
   * Configuração das credenciais e parâmetros da API de pagamento (TEF/maquininha e PIX)
-    * Cadastro de agentes locais de impressão (CUPS), roteamento dinâmico de destinos (cliente, cozinha e caixa), monitoramento de status e teste de impressão.
+  * Cadastro de agentes locais de impressão (CUPS), roteamento dinâmico de destinos (cliente, cozinha e caixa), monitoramento de status e teste de impressão.
   * Parâmetros operacionais (tempos de timeout, CPF na nota e chaves API Key dos terminais)
   * Visualização de logs técnicos de integração e gestão de administradores
 
@@ -145,7 +145,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | --- | --- | --- |      
 | **RF30** | **Personalização de Identidade Visual** | O usuário `root` deve poder configurar o nome do estabelecimento exibido no sistema e fazer upload/alteração do logotipo da tela inicial do totem e do painel de senhas. |
 | **RF31** | **Configuração de API de Pagamentos (TEF/PIX)** | O usuário `root` deve poder cadastrar e atualizar os dados de integração da maquininha de cartão (TEF) e PIX (endpoint da API, chaves/tokens de acesso, ambiente de produção/homologação e meios de pagamento habilitados), com teste de conexão.|
-| **RF32** | **Configuração de Impressoras Térmicas** | O usuário `root` deve poder cadastrar e gerenciar os agentes locais de impressão (identificados por `agentId` e `API Key`), visualizar as fila de impressão local (CUPS no Linux / Print Spooler no Windows) reportadas automaticamente por cada terminal via *heartbeat*, acompanhar o status em tempo real (`Online`, `Offline` ou `Sem Bobina`), configurar a largura do papel e disparar impressões de teste. |
+| **RF32** | **Configuração de Impressoras Térmicas** | O usuário `root` deve poder cadastrar e gerenciar os agentes locais de impressão (identificados por `agentId` e `API Key`), visualizar as filas de impressão local (CUPS no Linux / Print Spooler no Windows) reportadas automaticamente por cada terminal via *heartbeat*, acompanhar o status em tempo real (`Online`, `Offline` ou `Sem Bobina`), configurar a largura do papel e disparar impressões de teste. |
 | **RF33** | **Parâmetros Operacionais e Chaves de Terminais** | O usuário `root` deve poder ajustar parâmetros globais do sistema (tempo de timeout da RN01, tempo de exibição no painel da RN08, habilitação do CPF na nota) e gerar/rotacionar as chaves de acesso (`API Key`) do totem e do painel de senhas. |                                                                                                                                           
 | **RF34** | **Logs de Integração e Diagnóstico** | O usuário `root` deve poder consultar logs técnicos de falhas de comunicação com o TEF/PIX e com as impressoras térmicas para suporte e manutenção. |
 | **RF35** | **Roteamento de Destinos de Impressão** | O usuário `root` deve poder mapear cada finalidade de impressão do sistema (**Cupom do Cliente**, **Comanda de Preparo/Cozinha** e **Reimpressão do Caixa**) para qualquer agente local e fila de impressão local (CUPS no Linux / Print Spooler no Windows) ativa, permitindo direcionar múltiplas finalidades para o mesmo computador e a mesma impressora física. |
@@ -158,7 +158,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RNF01** | **Usabilidade (Touchscreen)**      | Interface projetada para toque com áreas de clique (*touch targets*), tipografia legível a 1 metro de distância e alto contraste.         |
 | **RNF02** | **Tempo de Resposta**      | As requisições entre o frontend React e a API PHP devem responder em menos de 2 segundos para não dar sensação de travamento no touch.         |
 | **RNF03** | **Segurança**      | Isolamento do frontend (modo Kiosk) para impedir que o cliente acesse atalhos do sistema operacional ou feche o navegador do totem.         |
-| **RNF04** | **Segurança e Controle de Acesso na API** | O backend PHP deve validar o perfil (`root`, `admin` ou `caixa`) nas rotas autenticadas, impedindo que `caixa` acesse endpoints administrativos e que `admin` e `caixa` acessem endpoints do módulo `root`. As rotas de operação do totem, do painel de senhas e dos agentes locais de impressão devem ser restritas à rede local (LAN) mediante chave (`API Key`) e/ou controle por IP fixo,  garantindo que cada agente só consuma e confirme trabalhos endereçados ao seu próprio `agentId`. Chaves/tokens da API de pagamento devem ser armazenados criptografados no banco. |  |
+| **RNF04** | **Segurança e Controle de Acesso na API** | O backend PHP deve validar o perfil (`root`, `admin` ou `caixa`) nas rotas autenticadas, impedindo que `caixa` acesse endpoints administrativos e que `admin` e `caixa` acessem endpoints do módulo `root`. As rotas de operação do totem, do painel de senhas e dos agentes locais de impressão devem ser restritas à rede local (LAN) mediante chave (`API Key`) e/ou controle por IP fixo,  garantindo que cada agente só consuma e confirme trabalhos endereçados ao seu próprio `agentId`. Chaves/tokens da API de pagamento devem ser armazenados criptografados no banco.  |
 | **RNF05** | **Comunicação Segura (HTTPS/TLS)** | Toda a comunicação entre o frontend (totem, caixa e painel administrativo) e a API PHP na rede local (LAN) deve ocorrer sobre HTTPS com certificado TLS válido (emitido via Let's Encrypt com desafio DNS-01 em domínio próprio ou via Autoridade Certificadora local confiável instalada nos terminais). |
 | **RNF06** | **Legibilidade e Áudio (Painel de Senhas)** | A interface do painel de chamada deve possuir alto contraste, tipografia ampliada legível a longa distância no salão e emissão de sinal sonoro distinto ao chamar uma nova senha. | 
 
@@ -236,5 +236,3 @@ O desenvolvimento do projeto será realizado pelos seguintes Mantenedores:
 Foi utilizado Gemini 4 neon para correção e validação final do documento.
 
 ---
-
-
