@@ -49,9 +49,15 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Senha do cliente
   * Comanda da cozinha
 
-* Painel/Módulo do Caixa para:
+* Painel de Chamada de Senhas (TV/monitor de retirada) com exibição de pedidos em preparo, prontos para retirada e alerta sonoro.
+
+* Painel/Módulo do Caixa (Balcão) para:
   * Consulta de pedidos aguardando pagamento em dinheiro (por senha)
-  * Confirmação ou cancelamento de pagamentos em dinheiro    
+  * Confirmação ou cancelamento de pagamentos em dinheiro
+  * Consulta de CPF informado pelo cliente (para emissão de Nota Paraná/NFC-e no caixa)
+  * Controle de status de preparo, chamada e baixa (entrega) de senhas
+  * Reimpressão de cupom do cliente ou comanda da cozinha
+   
 
 * Painel/Módulo do Administrador para cadastro e gerenciamento de:
   * Produtos
@@ -85,15 +91,15 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF06** | **Revisão e Confirmação de Pedido**  | O sistema deve apresentar uma tela de resumo do pedido com todos os itens, sabores escolhidos, quantidades e valor total antes do fechamento. |
 | **RF07** | **Informação Opcional de CPF** | Antes da etapa de pagamento, o sistema deve oferecer ao cliente a opção de informar seu CPF (para inclusão no comprovante/nota fiscal) ou prosseguir sem informá-lo, validando o formato e os dígitos verificadores caso preenchido. |
 | **RF08** | **Seleção e Processamento de Pagamento**  | O sistema deve permitir ao cliente escolher a forma de pagamento (Cartão de Débito, Crédito ou PIX via QR Code dinâmico, dinheiro) e processar a transação financeira integrada antes da emissão da senha. Caso seja pago em dinheiro, o pedido é registrado com pagamento pendente e o sistema informa ao cliente para dirigir-se ao balcão, onde o operador de caixa confirma o pagamento pela senha gerada. |
-| **RF09** | **Geração de Senha de Atendimento**  | Ao confirmar o pedido, o sistema deve gerar um número sequencial e único de senha para acompanhamento, de 1 até 999999, com reinicio todo dia da sequência.   |
-| **RF10** | **Impressão (Cliente)**            | Impressão automática de cupom térmico contendo: Número da Senha, Itens do Pedido, Data/Hora, Comprovante de Pagamento (quando pago via Cartão/PIX) ou Instruções para Pagamento no Caixa (quando em dinheiro) e Orientações de Retirada.      |
+| **RF09** | **Geração de Senha de Atendimento**  | Ao confirmar o pedido, o sistema deve gerar um número sequencial e único de senha para acompanhamento, de 1 até 999999, com reinício diário da sequência.   |
+| **RF10** | **Impressão (Cliente)** | Impressão automática de cupom térmico contendo: Número da Senha, CPF mascarado ou informado (quando solicitado), Itens do Pedido, Data/Hora, Comprovante de Pagamento (quando pago via Cartão/PIX) ou Instruções para Pagamento no Caixa (quando em dinheiro) e Orientações de Retirada.      |
 | **RF11** | **Impressão (Cozinha/Produção)**   | Impressão automática da comanda de produção na área de montagem contendo a descrição minuciosa dos sabores e complementos para preparo imediato.  Em pedidos com pagamento em dinheiro, a comanda só será impressa após confirmação do pagamento pelo caixa. |
 
 #### Módulo Administrativo (Gestão de Produtos e Cardápio)
 
 | ID       | Nome                                        | Descrição                                                                                                                                    |
 | -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **RF12** | **Autenticação e Controle de Acesso por Perfil**  | O sistema deve autenticar usuários mediante login e senha criptografada, diferenciando as permissões conforme o perfil (`admin`, `totem` ou `caixa`): contas `admin` acessam o painel administrativo completo; contas `totem` ficam restritas às operações do terminal de autoatendimento; e contas `caixa` acessam apenas o módulo de conferência e confirmação de pagamentos em dinheiro.  |
+| **RF12** | **Autenticação e Controle de Acesso por Perfil**  | O sistema deve autenticar usuários mediante login e senha criptografada, diferenciando as permissões conforme o perfil (`admin` ou `caixa`): contas `admin` acessam o painel administrativo completo, enquanto contas `caixa` acessam apenas o módulo de conferência e confirmação de pagamentos em dinheiro.  |
 | **RF13** | **Cadastro de Produtos**                    | O administrador deve poder cadastrar novos produtos informando: nome, descrição, tamanho, categoria, preço base e imagem ilustrativa.                 |
 | **RF14** | **Edição e Atualização de Produtos**        | O administrador deve poder alterar informações de produtos existentes (preço, nome, descrição, tamanho, imagem e categoria).                          |
 | **RF15** | **Controle de Disponibilidade / Estoque**   | O administrador deve poder marcar produtos ou sabores específicos como "Disponível" ou "Indisponível", aparecendo como esgotado no totem e bloqueando temporariamente a seleção dele. |
@@ -101,9 +107,9 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF17** | **Inativação de Produtos**       | Permite ao administrador remover o produto do catálogo do totem preservando seu histórico.                                                        |
 | **RF18** | **Gerenciamento de Sabores e Complementos** | O administrador deve poder cadastrar, editar e remover opções de sabores de massa, tamanhos,  coberturas e adicionais vinculados aos produtos.          |
 | **RF19** | **Gerenciamento de Categorias**             | O administrador deve poder criar, ordenar, editar e desativar categorias de produtos exibidas no menu principal.                             |
-| **RF20** | **Visualização de dashboards**   | O sistema deve exibir ao administrador um painel (dashboard) com indicadores de [ex: indicadores de vendas, faturamento, produtos/sabores mais vendidos e métodos de pagamento, permitindo a filtragem por período.   |
+| **RF20** | **Visualização de dashboards** | O sistema deve exibir ao administrador um painel (dashboard) com indicadores de vendas, faturamento, produtos/sabores mais vendidos e métodos de pagamento, permitindo a filtragem por período. | 
 | **RF21** | **Geração de relatórios**             | O administrador deve poder gerar e exportar relatórios detalhados sobre faturamento, histórico de pedidos e desempenho de produtos nos formatos PDF e CSV, com filtro por data.    |
-| **RF22** | **Gerenciamento de Usuários** | O administrador deve poder cadastrar, editar e inativar usuários do sistema, definindo seu perfil de acesso (`admin` ou `caixa`). O usuário do totem é único. O administrador pode apenas fazer a alteração da senha do mesmo. |
+| **RF22** | **Gerenciamento de Usuários** | O administrador deve poder cadastrar, editar e inativar usuários do sistema, definindo seu perfil de acesso (`admin` ou `caixa`). |
 
 
 ---
@@ -115,6 +121,15 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF23** | **Consulta de Pedidos Pendentes** | O funcionário do caixa deve poder visualizar a lista de pedidos com pagamento em dinheiro pendente e buscá-los pelo número da senha, exibindo os itens e o valor total a cobrar. |
 | **RF24** | **Confirmação de Pagamento em Dinheiro** | O funcionário do caixa deve poder confirmar o recebimento do pagamento em dinheiro no sistema, alterando o status do pagamento para efetuado (com registro de data e hora) e liberando o pedido para preparo na cozinha. |
 | **RF25** | **Cancelamento de Pedido Pendente** | O funcionário do caixa deve poder cancelar um pedido com pagamento em dinheiro pendente caso o cliente desista da compra ou não compareça ao balcão. | 
+| **RF26** | **Chamada de Senha e Controle de Entrega** | O funcionário do caixa/balcão deve poder atualizar o status de pedidos pagos (`Em Preparo` → `Pronto` → `Entregue`), acionar ou rechamar a senha no painel de retirada e visualizar o CPF informado (quando houver) para emissão da nota fiscal no caixa. |
+| **RF27** | **Reimpressão de Cupom/Comanda para pedidos pagos** | O funcionário do caixa deve poder efetuar a reimpressão de comandas tanto do cliente quanto da cozinha. | 
+
+#### Módulo Painel de Senhas (Tela de Retirada) 
+  
+| ID | Nome | Descrição |
+| --- | --- | --- |
+| **RF28** | **Exibição de Senhas em Tempo Real** | O sistema deve disponibilizar uma tela dedicada em modo exibição (TV/monitor) listando as senhas dos pedidos `Em Preparo` e `Prontos para Retirada`, exibindo em destaque a última senha chamada acompanhada de alerta sonoro. |
+| **RF29** | **Atualização Automática do Painel** | O painel de senhas deve atualizar automaticamente o status dos pedidos na rede local (via polling periódico ou comunicação em tempo real), sem necessidade de login humano ou intervenção manual. |
 
 
 ### 4.2. Requisitos Não Funcionais (RNF)
@@ -124,21 +139,23 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RNF01** | **Usabilidade (Touchscreen)**      | Interface projetada para toque com áreas de clique (*touch targets*), tipografia legível a 1 metro de distância e alto contraste.         |
 | **RNF02** | **Tempo de Resposta**      | As requisições entre o frontend React e a API PHP devem responder em menos de 2 segundos para não dar sensação de travamento no touch.         |
 | **RNF03** | **Segurança**      | Isolamento do frontend (modo Kiosk) para impedir que o cliente acesse atalhos do sistema operacional ou feche o navegador do totem.         |
-| **RNF04** | **Validação de perfil**      | O backend PHP deve validar o perfil (role) do usuário autenticado em todas as rotas da API, impedindo que sessões totem ou caixa acessem endpoints administrativos e garantindo que a confirmação de pagamento em dinheiro seja restrita ao perfil caixa (ou admin).   |
+| **RNF04** | **Segurança e Controle de Acesso na API** | O backend PHP deve validar o perfil (`admin` ou `caixa`) nas rotas autenticadas, impedindo que o perfil `caixa` acesse endpoints administrativos. As rotas públicas de operação do totem e do painel de senhas devem ser restritas à rede local (LAN) mediante chave de terminal (API Key) e/ou controle por IP fixo. |
 | **RNF05** | **Comunicação Segura (HTTPS/TLS)** | Toda a comunicação entre o frontend (totem, caixa e painel administrativo) e a API PHP na rede local (LAN) deve ocorrer sobre HTTPS com certificado TLS válido (emitido via Let's Encrypt com desafio DNS-01 em domínio próprio ou via Autoridade Certificadora local confiável instalada nos terminais). |
-| **RN06** | **Validação e Privacidade do CPF (LGPD)** | O preenchimento do CPF é sempre opcional e deve passar por validação algorítmica dos dígitos verificadores. O CPF não deve ser impresso na comanda da cozinha e deve ser limpo imediatamente da interface ao finalizar, cancelar ou expirar o pedido por inatividade (RN01). |
-
+| **RNF06** | **Legibilidade e Áudio (Painel de Senhas)** | A interface do painel de chamada deve possuir alto contraste, tipografia ampliada legível a longa distância no salão e emissão de sinal sonoro distinto ao chamar uma nova senha. | 
 
 
 ### 4.3. Regras de Negócio
 
 | ID        | Nome                          | Descrição                                                                                                                                                    |
 | --------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |            
-| **RN01** | **Timeout de Inatividade**      | Caso não ocorra nenhuma interação na tela por 60 segundos durante qualquer etapa da navegação e personalização, o sistema deve exibir uma contagem regressiva de 15 segundos ('Ainda está aí?'). Caso expire, o carrinho deve ser limpo e o sistema deve retornar à tela inicial do totem sem encerrar a sessão autenticada do usuário totem. Durante uma transação TEF/PIX em andamento, o sistema aguarda o retorno/timeout do próprio meio de pagamento para iniciar a contagem regressiva de 15 segundos, e só então retorna à tela inicial.  |
+| **RN01** | **Timeout de Inatividade**      | Caso não ocorra nenhuma interação na tela por 60 segundos durante qualquer etapa da navegação e personalização, o sistema deve exibir uma contagem regressiva de 15 segundos ('Ainda está aí?'). Caso expire, o carrinho e eventual CPF digitado devem ser limpos e o sistema deve retornar à tela inicial do totem. Durante uma transação TEF/PIX em andamento, o sistema aguarda o retorno/timeout do próprio meio de pagamento para iniciar a contagem regressiva de 15 segundos, e só então retorna à tela inicial.  |
 | **RN02** | **Esgotamento Concorrente de Estoque**      | Se algum item for inativado durante o pedido em que o cliente já tenha selecionado, ao confirmar os itens no carrinho, deve exibir um alerta destacando o item esgotado, removê-lo (ou zerar sua quantidade) no carrinho e permitir que o cliente escolha um substituto ou prossiga com os itens restantes. |
 | **RN03** | **Falta de Cupom Cliente**      | Em caso de falta de cupom na impressora do cliente, o sistema deve exibir uma mensagem que está sem bobina e pedir para o cliente dirigir-se ao caixa, onde o mesmo possa fazer a impressão.  |
 | **RN04** | **Falta de Cupom Cozinha**      | Se o pedido já tiver sido pago e a impressora da cozinha falhar/ficar sem papel, o cupom impresso do cliente deve conter um alerta explícito solicitando a entrega do cupom diretamente ao atendente para preparo manual.        |
 | **RN05** | **Confirmação Única de Pagamento** | Um pedido com pagamento em dinheiro só pode ser confirmado ou cancelado enquanto estiver com status "Pendente", impedindo confirmações duplicadas ou cancelamento após a efetivação. |
+| **RN06** | **Validação e Privacidade do CPF (LGPD)** | O preenchimento do CPF é sempre opcional e deve passar por validação algorítmica dos dígitos verificadores. O CPF não deve ser impresso na comanda da cozinha e deve ser limpo imediatamente da interface ao finalizar, cancelar ou expirar o pedido por inatividade (RN01). |
+| **RN07** | **Regra de Exibição no Painel de Senhas** | Pedidos com pagamento em dinheiro pendente não devem ser exibidos no painel de senhas até a confirmação do pagamento pelo caixa (RF24). Após marcados como `Entregue`, devem ser removidos automaticamente do painel. |
+
   
 ## 5. Tecnologias
 
