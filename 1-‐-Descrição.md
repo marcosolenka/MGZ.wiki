@@ -33,7 +33,6 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Milkshakes
   * Bebidas
   * Açaí
-  * Etc.
 * Seleção de sabores, coberturas e adicionais por item.
 * Carrinho de compras interativo:
 
@@ -78,7 +77,7 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF06** | **Revisão e Confirmação de Pedido**  | O sistema deve apresentar uma tela de resumo do pedido com todos os itens, sabores escolhidos, quantidades e valor total antes do fechamento. |
 | **RF07** | **Seleção e Processamento de Pagamento**  | O sistema deve permitir ao cliente escolher a forma de pagamento (Cartão de Débito, Crédito ou PIX via QR Code dinâmico, dinheiro) e processar a transação financeira integrada antes da emissão da senha. Caso seja pago em dinheiro, informar para dirigir-se ao balcão para efetuar o pagamento, onde o caixa confirma o pagamento no sistema pela senha gerada anteriormente. |
 | **RF08** | **Geração de Senha de Atendimento**  | Ao confirmar o pedido, o sistema deve gerar um número sequencial e único de senha para acompanhamento.    
-| **RF09** | **Impressão (Cliente)**            | Impressão automática de cupom térmico contendo: Número da Senha, Itens do Pedido, Data/Hora, Comprovante de Pagamento (quando pago via Cartão/PIX) ou Instruções para Pagamento no Caixa (quando em dinheiro) e Orientações de Retirada.                   |
+| **RF09** | **Impressão (Cliente)**            | Impressão automática de cupom térmico contendo: Número da Senha, Itens do Pedido, Data/Hora, Comprovante de Pagamento (quando pago via Cartão/PIX) ou Instruções para Pagamento no Caixa (quando em dinheiro) e Orientações de Retirada.      |
 | **RF10** | **Impressão (Cozinha/Produção)**   | Impressão automática da comanda de produção na área de montagem contendo a descrição minuciosa dos sabores e complementos para preparo imediato.  Em pedidos com pagamento em dinheiro, a comanda impressa deve conter destaque visual 'AGUARDANDO PAGAMENTO NO CAIXA', até que o caixa confirme o pagamento no sistema.                                   |
 
 #### Módulo Administrativo (Gestão de Produtos e Cardápio)
@@ -100,20 +99,21 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 
 ### 4.2. Requisitos Não Funcionais (RNF)
 
-| ID        | Categoria                          | Descrição                                                                                                                                                    |
+| ID        | Nome                          | Descrição                                                                                                                                                    |
 | --------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |            
 | **RNF01** | **Usabilidade (Touchscreen)**      | Interface projetada para toque com áreas de clique (*touch targets*), tipografia legível a 1 metro de distância e alto contraste.         |
 | **RNF02** | **Tempo de Resposta**      | As requisições entre o frontend React e a API PHP devem responder em menos de 2 segundos para não dar sensação de travamento no touch.         |
-| **RNF03** | **Segurança**      | Isolamento do frontend (modo Kiosk) para impedir que o cliente acerte atalhos do sistema operacional ou feche o navegador do totem.         |
+| **RNF03** | **Segurança**      | Isolamento do frontend (modo Kiosk) para impedir que o cliente acesse atalhos do sistema operacional ou feche o navegador do totem.         |
 
-### 4.3 Regras de Negócio
+### 4.3. Regras de Negócio
 
 | ID        | Categoria                          | Descrição                                                                                                                                                    |
 | --------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |            
-| **RN01** | **Timeout de Inatividade**      | Caso não ocorra nenhuma interação na tela por 60 segundos durante qualquer etapa da navegação, personalização ou pagamento, o sistema deve exibir uma contagem regressiva de 15 segundos ('Ainda está aí?'). Caso expire, o carrinho deve ser limpo e o sistema deve retornar à tela inicial.         |
-| **RN02** | **Esgotamento Concorrente de Estoque**      | Se algum item for inativado durante o pedido em que o cliente já tenha selecionado, ao confirmar os itens no carrinho, deve exibir um alerta destacando o item esgotado, removê-lo (ou zerar sua quantidade) no carrinho e permitir que o cliente escolha um substituto ou prossiga com os itens restantes|
-| **RNF03** | **Falta de Cupom Cliente**      | Em caso de falta de cupom na impressora do cliente, o sistema deve exibir uma mensagem que está sem bobina e pedir para o cliente dirigir-se ao caixa         |
+| **RN01** | **Timeout de Inatividade**      | Caso não ocorra nenhuma interação na tela por 60 segundos durante qualquer etapa da navegação, personalização ou pagamento, o sistema deve exibir uma contagem regressiva de 15 segundos ('Ainda está aí?'). Caso expire, o carrinho deve ser limpo e o sistema deve retornar à tela inicial do totem sem encerrar a sessão autenticada do usuário totem.         |
+| **RN02** | **Esgotamento Concorrente de Estoque**      | Se algum item for inativado durante o pedido em que o cliente já tenha selecionado, ao confirmar os itens no carrinho, deve exibir um alerta destacando o item esgotado, removê-lo (ou zerar sua quantidade) no carrinho e permitir que o cliente escolha um substituto ou prossiga com os itens restantes. |
+| **RNF03** | **Falta de Cupom Cliente**      | Em caso de falta de cupom na impressora do cliente, o sistema deve exibir uma mensagem que está sem bobina e pedir para o cliente dirigir-se ao caixa.        |
 | **RNF04** | **Falta de Cupom Cozinha**      | Se o pedido já tiver sido pago e a impressora da cozinha falhar/ficar sem papel, o cupom impresso do cliente deve conter um alerta explícito solicitando a entrega do cupom diretamente ao atendente para preparo manual.        |
+| **RNF05** | **Validação de perfil**      | Backend PHP deve validar o perfil (role) do usuário autenticado em todas as rotas da API, impedindo que uma sessão totem acesse endpoints administrativos.   |
 
 ## 5. Tecnologias
 
@@ -148,18 +148,23 @@ O **MongoDB** será utilizado como sistema gerenciador de banco de dados NoSQL d
 A escolha do MongoDB se justifica por:
 
 * **Modelo Orientado a Documentos (Flexibilidade de Esquema):** permite armazenar pedidos, produtos, sabores e adicionais em formato BSON/JSON de forma flexível e aninhada, ideal para a estrutura dinâmica de montagem de sorvetes e complementos.
-* **Agilidade no Desenvolvimento:** dispensa migrações de esquema complexas sempre que novos tipos de adicionais ou variações de produtos precisarem de ser incorporados ao cardápio.
+* **Agilidade no Desenvolvimento:** dispensa migrações de esquema complexas sempre que novos tipos de adicionais ou variações de produtos precisarem ser incorporados ao cardápio.
 * **Alto Desempenho em Escrita e Leitura:** oferece excelente rendimento na persistência concorrente de pedidos e na recuperação rápida do catálogo de produtos para o totem.
 * **Integração Consolidada com PHP:** dispõe de extensão oficial e bibliotecas modernas para PHP, possibilitando consultas e manipulação direta de documentos de forma nativa.
 * **Histórico Imutável de Pedidos:** permite registar o instantâneo (*snapshot*) completo do pedido realizado (com nomes de sabores, preços vigentes e adicionais aplicados no momento) como um documento independente, evitando que futuras alterações no cardápio quebrem o histórico de vendas.
-* **Baixo Custo Operacional:** possui versão *Community Edition* gratuita e de código aberto, adequada ao escopo académico e comercial do projeto.
+* **Baixo Custo Operacional:** possui versão *Community Edition* gratuita e de código aberto, adequada ao escopo academico e comercial do projeto.
 
 ## 6. Contribuidores
 
 O desenvolvimento do projeto será realizado pelos seguintes Mantenedores:
 
 * **Emilly Zatti**
+* **Gabriel Campos Manzole**
 * **Marcos Vinicius Olenka de Macedo**
+
+## 7. Uso de Inteligência Artificial
+
+Foi utilizado gemni 4 neon para correção e validação final do documento.
 
 ---
 
