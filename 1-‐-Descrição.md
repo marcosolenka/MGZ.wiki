@@ -34,6 +34,8 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
   * Bebidas
   * Açaí
 
+* Busca textual rápida de produtos e itens (por nome, descrição, categoria, sabor ou adicional) com suporte a motor de busca dedicado (Elasticsearch) e aceleração de leitura do catálogo via cache em memória (Redis).
+
 * Seleção de sabores, coberturas e adicionais por item.
 
 * Carrinho de compras interativo:
@@ -160,6 +162,12 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RF38** | **Atualização Automática da Tela da Cozinha** | A tela da cozinha (KDS) deve atualizar automaticamente a fila de pedidos na rede local (via polling periódico ou comunicação em tempo real), mantendo a sincronização com o caixa e o painel de senhas sem necessidade de recarregamento manual ou login humano contínuo. |
 | **RF39** | **Conclusão de Preparo e Histórico Recente (KDS)** | A tela da cozinha (KDS) deve permitir que o operador marque um pedido `Em Preparo` como `Pronto` (por toque ou clique), disparando a chamada no painel de senhas, bem como consultar uma lista de pedidos recém-finalizados com opção de reverter um acionamento acidental para `Em Preparo` (enquanto ainda não marcado como `Entregue`). |
 
+#### Busca de Itens (Totem e Painel Administrativo)
+
+| ID | Nome | Descrição |
+| --- | --- | --- |
+| **RF40** | **Busca Textual de Produtos e Itens** | O sistema deve disponibilizar busca textual rápida de itens do catálogo (no totem e no painel administrativo) por nome do produto, descrição, categoria, sabores ou adicionais, executada por meio do **Elasticsearch**, com suporte a busca parcial, insensibilidade a acentos e tolerância a pequenos erros de digitação. |
+
 
 ### 4.2. Requisitos Não Funcionais (RNF)
 
@@ -174,6 +182,8 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RNF07** | **Backup e Recuperação (Banco de Dados)** | O servidor deve executar rotina automática de backup diário do banco de dados MongoDB (ex.: `mongodump` agendado), mantendo histórico de retenção (mínimo de 7 dias) com cópia armazenada fora do disco local do servidor (ex.: armazenamento em nuvem ou unidade externa) para recuperação em caso de falha de hardware. |
 | **RNF08** | **Logs do Sistema e Auditoria** | O backend deve registrar logs estruturados de erros da aplicação e uma trilha de auditoria para operações críticas (confirmação/cancelamento de pagamentos em dinheiro, alterações de preços/produtos, login e alterações no módulo `root`), registrando usuário, data/hora e ação — nunca armazenando senhas, tokens ou CPF em texto aberto nos arquivos de log. |
 | **RNF09** | **Usabilidade e Legibilidade (Tela da Cozinha / KDS)** | A interface da tela da cozinha deve ser responsiva para tablets (toque) e monitores (mouse/toque), com alto contraste, tipografia legível à distância de bancada de preparo, áreas de clique amplas para evitar acionamentos acidentais e destaque visual progressivo conforme o tempo de espera do pedido. |
+| **RNF10** | **Cache em Memória e Latência de Catálogo (Redis)** | O backend deve utilizar **Redis** como camada de cache em memória (*cache-aside*) para os itens do catálogo (categorias, produtos, sabores, tamanhos, adicionais e disponibilidade), consultando-o prioritariamente antes do MongoDB para garantir baixa latência em horários de pico. As chaves em cache devem possuir tempo de expiração/sincronização (**TTL**) de **5 minutos (300 segundos)**, com invalidação imediata em alterações administrativas e fallback automático para o MongoDB em caso de indisponibilidade do Redis. |
+| **RNF11** | **Motor de Busca e Indexação (Elasticsearch)** | O backend deve utilizar **Elasticsearch** como motor de busca para consultas textuais e filtros sobre o catálogo de itens, com ordenação por relevância, normalização de acentos e tolerância a erros de digitação (*fuzzy search*). A sincronização com o MongoDB deve ocorrer de forma assíncrona em até **5 segundos** após alterações no cardápio, complementada por rotina periódica de reconciliação/reindexação a cada **15 minutos**, com fallback automático para consulta direta no MongoDB em caso de indisponibilidade do Elasticsearch. |
 
 
 
@@ -193,7 +203,9 @@ O **MGZ** é uma solução interativa voltada para a digitalização e agilidade
 | **RN10** | **Roteamento e Confirmação de Trabalhos de Impressão** | Todo trabalho de impressão (`PrintJob`) deve ser endereçado automaticamente conforme o mapeamento ativo configurado pelo `root` (`RF35`), registrando o `agentId` e a fila de impressão local (CUPS no Linux / Print Spooler no Windows) de destino. Para a finalidade **Comanda de Preparo/Cozinha**, o `PrintJob` só deve ser gerado quando o modo de operação da cozinha (`RF33`) incluir impressão térmica (`Impressora Térmica` ou `Híbrido`). Um mesmo agente/impressora pode atender múltiplas finalidades sequencialmente (ex.: cozinha e caixa no mesmo balcão), devendo enviar confirmação (`PRINTED` ou `FAILED` com motivo) após o processamento na fila de impressão local (CUPS no Linux / Print Spooler no Windows). |
 | **RN11** | **Modos de Operação da Comanda da Cozinha** | O estabelecimento deve manter ao menos um canal ativo de recebimento de pedidos para a cozinha configurado pelo `root` (`RF33`): `Impressora Térmica`, `Tela da Cozinha (KDS)` ou `Híbrido` (ambos simultaneamente). No modo exclusivo `Tela da Cozinha (KDS)`, o sistema não gera trabalhos de impressão para a cozinha nem exige impressora térmica vinculada a essa finalidade. |
 | **RN12** | **Regra de Exibição e Ordenação na Tela da Cozinha (KDS)** | Pedidos com pagamento em dinheiro pendente não devem ser exibidos na Tela da Cozinha (KDS) até a confirmação do pagamento pelo caixa (`RF24`). Pedidos liberados (`Em Preparo`) devem ser ordenados cronologicamente do mais antigo para o mais recente (FIFO) e removidos automaticamente da fila ativa assim que marcados como `Pronto` ou `Entregue`, permanecendo disponíveis temporariamente no histórico recente da tela para conferência ou reversão de acionamento acidental. |
-| **RN13** | **Sincronização e Idempotência entre Cozinha e Caixa** | A transição de status de um pedido (`Em Preparo` → `Pronto`) acionada pela Tela da Cozinha (KDS) ou pelo Caixa deve ser idempotente e sincronizada imediatamente entre todos os terminais conectados, evitando chamadas duplicadas no painel de senhas caso o mesmo pedido seja acionado simultaneamente. |  
+| **RN13** | **Sincronização e Idempotência entre Cozinha e Caixa** | A transição de status de um pedido (`Em Preparo` → `Pronto`) acionada pela Tela da Cozinha (KDS) ou pelo Caixa deve ser idempotente e sincronizada imediatamente entre todos os terminais conectados, evitando chamadas duplicadas no painel de senhas caso o mesmo pedido seja acionado simultaneamente. |
+| **RN14** | **Estratégia de Cache e Sincronização (Redis ↔ MongoDB)** | Toda consulta de leitura dos itens do catálogo (categorias, produtos, sabores, tamanhos, adicionais e disponibilidade) deve consultar **primeiro o Redis**. Em caso de acerto (*cache hit*), os dados são retornados diretamente da memória; em caso de ausência (*cache miss*), o backend consulta o MongoDB e armazena o resultado no Redis com **tempo de expiração/sincronização (TTL) de 5 minutos (300 segundos)**. Qualquer operação administrativa de escrita no cardápio (`RF13` a `RF19`) deve disparar invalidação/atualização imediata das chaves afetadas no Redis (garantindo consistência imediata para itens esgotados da `RN02`), além da ressincronização automática a cada **5 minutos**. Em caso de falha ou indisponibilidade do Redis, o sistema realiza fallback transparente para o MongoDB. |
+| **RN15** | **Busca Textual e Sincronização de Índice (Elasticsearch ↔ MongoDB)** | Toda pesquisa textual de itens/produtos (`RF40`) deve consultar prioritariamente o índice de catálogo no **Elasticsearch**, mantendo o MongoDB como fonte única da verdade (*source of truth*). Alterações persistidas no cardápio (`RF13` a `RF19`) devem ser sincronizadas com o Elasticsearch de forma assíncrona em até **5 segundos** (*near real-time*), complementadas por uma rotina agendada de reconciliação/sincronização periódica a cada **15 minutos** para garantir consistência eventual entre os bancos. Caso o Elasticsearch esteja indisponível, o sistema deve acionar fallback automático de busca no MongoDB sem interromper o atendimento. |
 
 
 
@@ -210,7 +222,7 @@ A escolha do PHP se justifica por:
 
 * **Simplicidade:** permite desenvolver APIs e regras de negócio de forma direta, utilizando uma linguagem amplamente conhecida.
 * **Facilidade de hospedagem:** possui ampla compatibilidade com servidores web e ambientes Linux.
-* **Integração com banco de dados:** oferece suporte consolidado para integração com MongoDB.
+* **Integração com bancos de dados e serviços:** oferece suporte consolidado para integração com MongoDB, Redis e Elasticsearch.
 
 ### 5.2. Frontend — React
 
@@ -224,9 +236,9 @@ A escolha do React se justifica por:
 * **Ecossistema consolidado:** possui ampla documentação, comunidade e disponibilidade de bibliotecas.
 * **Facilidade de integração:** pode consumir facilmente APIs REST disponibilizadas pelo backend em PHP.
 
-### 5.3. Banco de Dados — MongoDB
+### 5.3. Banco de Dados Principal — MongoDB
 
-O **MongoDB** será utilizado como sistema gerenciador de banco de dados NoSQL da aplicação.
+O **MongoDB** será utilizado como banco de dados NoSQL principal e fonte única da verdade (*source of truth*) da aplicação.
 
 A escolha do MongoDB se justifica por:
 
@@ -237,7 +249,27 @@ A escolha do MongoDB se justifica por:
 * **Histórico Imutável de Pedidos:** permite registrar o instantâneo (*snapshot*) completo do pedido realizado (com nomes de sabores, preços vigentes e adicionais aplicados no momento) como um documento independente, evitando que futuras alterações no cardápio quebrem o histórico de vendas.
 * **Baixo Custo Operacional:** possui versão *Community Edition* gratuita e de código aberto, adequada ao escopo acadêmico e comercial do projeto.
 
-### 5.4. Impressão — Agente Local Multiplataforma (CUPS / Windows Print Spooler)
+### 5.4. Cache em Memória — Redis
+
+O **Redis** será utilizado como camada de cache em memória (*cache-aside*) para acelerar o carregamento dos itens do catálogo (categorias, produtos, sabores, tamanhos, adicionais e disponibilidade) no totem e nas interfaces de atendimento.
+
+A estratégia de uso e sincronização com o MongoDB segue os seguintes critérios:
+
+* **Consulta Prioritária no Redis:** toda requisição de leitura de itens consulta primeiro o Redis antes de acessar o MongoDB, reduzindo a latência das respostas e aliviando a carga sobre o banco principal em horários de pico.
+* **Tempo de Sincronização (TTL de 5 minutos + Invalidação Imediata):** os dados em cache possuem expiração e ressincronização automática a cada **5 minutos (300 segundos)** a partir do MongoDB; além disso, qualquer alteração administrativa no cardápio (`RF13`–`RF19`) invalida/atualiza imediatamente as chaves afetadas para evitar exibição de preços ou estoques desatualizados (`RN02` e `RN14`).
+* **Resiliência (Fallback):** em caso de *cache miss* ou indisponibilidade temporária do Redis, a API PHP consulta diretamente o MongoDB sem interromper o funcionamento do sistema.
+
+### 5.5. Motor de Busca — Elasticsearch
+
+O **Elasticsearch** será utilizado como motor de busca distribuído e indexador textual para pesquisar produtos e itens do catálogo de forma rápida e inteligente (`RF40`).
+
+A estratégia de uso e sincronização com o MongoDB segue os seguintes critérios:
+
+* **Busca Textual Avançada:** permite pesquisar itens por nome, descrição, categoria, sabores e adicionais com ordenação por relevância, busca parcial, insensibilidade a acentos e tolerância a pequenos erros de digitação (*fuzzy search*).
+* **Tempo de Sincronização (Até 5 segundos em eventos + Reconciliação a cada 15 minutos):** alterações gravadas no MongoDB (`RF13`–`RF19`) são propagadas de forma assíncrona para o índice do Elasticsearch em até **5 segundos** (*near real-time*), complementadas por uma rotina periódica de sincronização/reconciliação completa a cada **15 minutos** para garantir consistência eventual (`RN15`).
+* **Desacoplamento e Resiliência:** retira consultas textuais pesadas do banco principal (MongoDB), mantendo fallback automático para busca direta no MongoDB caso o Elasticsearch fique temporariamente indisponível.
+
+### 5.6. Impressão — Agente Local Multiplataforma (CUPS / Windows Print Spooler)
   
 A impressão de cupons e comandas será realizada por um agente local multiplataforma instalado nos terminais com impressora térmica. O agente comunica-se com a API PHP via HTTPS (modelo *pull* sobre fila de impressão), reporta suas filas de impressão locais e status de bobina por *heartbeat*, e envia comandos ESC/POS diretamente para o gerenciador nativo do sistema operacional (**CUPS** no Linux ou **Print Spooler** no Windows). Essa arquitetura elimina a dependência de IPs fixos e permite rodar terminais Windows e Linux na mesma loja.
 
